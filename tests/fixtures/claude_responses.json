@@ -1,0 +1,28 @@
+{
+  "sunrise_arc": {
+    "arc_points": [
+      {"x": 0.0, "y": 0.1},
+      {"x": 0.2, "y": 0.3},
+      {"x": 0.5, "y": 0.6},
+      {"x": 0.8, "y": 0.85},
+      {"x": 1.0, "y": 0.95}
+    ],
+    "arc_label": "sunrise",
+    "description": "A gentle awakening that builds toward radiant emotional release.",
+    "color_start": "#1a3a5c",
+    "color_end": "#ff9500",
+    "confidence": 0.92
+  },
+  "heartbreak_arc": {
+    "arc_points": [
+      {"x": 0.0, "y": 0.7},
+      {"x": 0.5, "y": 0.5},
+      {"x": 1.0, "y": 0.2}
+    ],
+    "arc_label": "heartbreak",
+    "description": "A slow descent into sorrow.",
+    "color_start": "#7a1fa2",
+    "color_end": "#1a1a2e",
+    "confidence": 0.81
+  }
+}

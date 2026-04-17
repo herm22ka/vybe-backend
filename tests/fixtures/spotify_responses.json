@@ -1,0 +1,94 @@
+{
+  "client_credentials_token": {
+    "access_token": "BQA-test-client-token",
+    "token_type": "Bearer",
+    "expires_in": 3600
+  },
+  "user_token": {
+    "access_token": "BQA-test-user-token",
+    "token_type": "Bearer",
+    "expires_in": 3600,
+    "refresh_token": "AQD-test-refresh",
+    "scope": "user-read-email playlist-modify-public"
+  },
+  "refreshed_token": {
+    "access_token": "BQA-test-refreshed-token",
+    "token_type": "Bearer",
+    "expires_in": 3600,
+    "scope": "user-read-email playlist-modify-public"
+  },
+  "search_tracks": {
+    "tracks": {
+      "items": [
+        {
+          "id": "track1",
+          "name": "First Light",
+          "artists": [{"name": "Aurora"}],
+          "album": {
+            "name": "Sunrise",
+            "images": [{"url": "https://cdn/aurora.jpg", "height": 640, "width": 640}]
+          },
+          "preview_url": "https://p.scdn/track1.mp3",
+          "duration_ms": 213000
+        },
+        {
+          "id": "track2",
+          "name": "Golden Hour",
+          "artists": [{"name": "Aurora"}, {"name": "Dusk"}],
+          "album": {
+            "name": "Sunrise",
+            "images": []
+          },
+          "preview_url": null,
+          "duration_ms": 198000
+        },
+        {
+          "id": "track3",
+          "name": "High Noon",
+          "artists": [{"name": "Midday"}],
+          "album": {"name": "Bright"},
+          "duration_ms": 240000
+        }
+      ]
+    }
+  },
+  "search_tracks_empty": {
+    "tracks": {"items": []}
+  },
+  "audio_features": {
+    "id": "track1",
+    "energy": 0.72,
+    "valence": 0.61,
+    "tempo": 120.0,
+    "danceability": 0.55
+  },
+  "audio_analysis": {
+    "track": {"duration": 213.0, "tempo": 120.0},
+    "segments": []
+  },
+  "recommendations": {
+    "tracks": [
+      {
+        "id": "rec1",
+        "name": "Recommended Song",
+        "artists": [{"name": "Bot"}],
+        "album": {"name": "Auto", "images": []},
+        "preview_url": null,
+        "duration_ms": 180000
+      }
+    ]
+  },
+  "current_user": {
+    "id": "user-xyz",
+    "display_name": "Test User",
+    "email": "test@example.com"
+  },
+  "create_playlist": {
+    "id": "playlist-abc",
+    "name": "My Arc",
+    "external_urls": {"spotify": "https://open.spotify.com/playlist/playlist-abc"}
+  },
+  "add_tracks": {
+    "snapshot_id": "snap-123"
+  }
+}
