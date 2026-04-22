@@ -205,13 +205,43 @@ async def client(db_session) -> AsyncIterator:
     app.dependency_overrides.pop(get_db, None)
 
 
+class _NullSession:
+    """In-memory no-op AsyncSession stand-in for unit tests.
+
+    `app.routers.arc` writes best-effort search history on every search. Tests
+    that don't care about that behavior use this stub so they don't need a
+    real Postgres container.
+    """
+
+    def add(self, *args, **kwargs) -> None:
+        return None
+
+    async def commit(self) -> None:
+        return None
+
+    async def rollback(self) -> None:
+        return None
+
+    async def refresh(self, *args, **kwargs) -> None:
+        return None
+
+    async def close(self) -> None:
+        return None
+
+
 @pytest_asyncio.fixture
 async def unit_client() -> AsyncIterator:
     """ASGI client without DB. For router tests that don't touch the database."""
     import httpx
 
+    from app.db.database import get_db
     from app.main import app
 
+    async def _null_db():
+        yield _NullSession()
+
+    app.dependency_overrides[get_db] = _null_db
     transport = httpx.ASGITransport(app=app)
     async with httpx.AsyncClient(transport=transport, base_url="http://testserver") as ac:
         yield ac
+    app.dependency_overrides.pop(get_db, None)

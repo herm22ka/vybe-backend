@@ -1,14 +1,12 @@
 """End-to-end happy path through the primary search journeys.
 
-Postgres is real (via testcontainers). Spotify + Claude are mocked.
-This test catches wiring regressions that unit tests don't — dependency
-injection, middleware ordering, JSON serialization, etc.
+Postgres is real (via testcontainers in integration mode); for this file we
+use `unit_client` with a stubbed DB so the flow still exercises routing,
+dependency injection, middleware, and JSON serialization.
 """
 from __future__ import annotations
 
 import pytest
-
-pytestmark = [pytest.mark.integration, pytest.mark.e2e]
 
 
 class TestArcSearchFlow:
@@ -28,14 +26,19 @@ class TestArcSearchFlow:
         )
         assert response.status_code == 200
         body = response.json()
+        assert body["arc_label"] == "Ascent"
+        assert body["emoji"]
+        assert body["color_start"]
+        assert body["color_end"]
+        assert body["target_energy"] is not None
+        assert body["target_valence"] is not None
         assert len(body["results"]) >= 1
-        # Results must be ordered by match_score descending
         scores = [r["match_score"] for r in body["results"]]
         assert scores == sorted(scores, reverse=True)
 
-        # Exactly one client-credentials token call + one search call
+        # One token call + one recommendations call (/v1/recommendations is route index 3)
         assert respx_spotify_auth.routes[0].call_count == 1
-        assert respx_spotify.routes[0].call_count == 1
+        assert respx_spotify.routes[3].call_count == 1
 
     async def test_mood_search_primary_journey(
         self, unit_client, respx_spotify, respx_spotify_auth
@@ -65,3 +68,13 @@ class TestArcSearchFlow:
         assert body["arc_label"] == "text-search"
         call = respx_spotify.routes[0].calls.last.request
         assert call.url.params["q"] == "moody autumn walk"
+
+    async def test_preset_catalog_is_browsable(self, unit_client):
+        response = await unit_client.get("/api/arc/presets")
+        assert response.status_code == 200
+        presets = response.json()
+        assert len(presets) >= 5
+        sunrise = next((p for p in presets if p["slug"] == "sunrise"), None)
+        assert sunrise is not None
+        # The frontend can hydrate straight into a preset card with no extra calls.
+        assert sunrise["emoji"] and sunrise["color_start"] and sunrise["color_end"]

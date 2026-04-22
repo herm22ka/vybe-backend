@@ -12,6 +12,8 @@ class ArcSearchRequest(BaseModel):
     arc_points: List[ArcPoint]
     limit: int = 20
     offset: int = 0
+    seed_genres: Optional[List[str]] = None
+    user_id: Optional[str] = None
 
 
 class TextSearchRequest(BaseModel):
